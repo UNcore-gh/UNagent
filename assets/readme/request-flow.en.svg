@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="790" viewBox="0 0 1200 790" role="img" aria-labelledby="title desc">
-  <title id="title">UNagent request flow: from prompt to answer or file action</title>
-  <desc id="desc">An illustrative workflow. You ask a question, your configured model answers or requests a tool, and UNagent works with the relevant content in your vault. The result can be an answer or a requested file change. Review depends on the action and approval mode.</desc>
+  <title id="title">UNbot request flow: from prompt to answer or file action</title>
+  <desc id="desc">An illustrative workflow. You ask a question, your configured model answers or requests a tool, and UNbot works with the relevant content in your vault. The result can be an answer or a requested file change. Review depends on the action and approval mode.</desc>
   <defs>
     <marker id="arrow-blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
       <path d="M0 0 L10 5 L0 10 Z" fill="#3478d4"/>
@@ -41,7 +41,7 @@
 
     <path d="M96 472h36l12 12v52H96z" fill="#f7f8fa" stroke="#64748b" stroke-width="2.5" stroke-linejoin="round"/>
     <path d="M132 472v13h12M105 500h27M105 510h27M105 520h18" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="166" y="517" fill="#202833" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="48" font-weight="650">UNagent tools</text>
+    <text x="166" y="517" fill="#202833" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="48" font-weight="650">UNbot tools</text>
 
     <path d="M674 472h36l12 12v52h-48z" fill="#f7f8fa" stroke="#64748b" stroke-width="2.5" stroke-linejoin="round"/>
     <path d="M710 472v13h12M683 500h27M683 510h27M683 520h18" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>

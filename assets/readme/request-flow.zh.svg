@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="790" viewBox="0 0 1200 790" role="img" aria-labelledby="title desc">
-  <title id="title">UNagent 示意流程：从提出需求到回答或文件操作</title>
-  <desc id="desc">示意流程：你提出需求，由自己配置的模型回答，或按需请求工具。UNagent 工具只在任务需要时读取相关笔记或执行文件操作。结果可能是回答，也可能是文件改动；具体复核方式取决于操作与审批模式。</desc>
+  <title id="title">UNbot 示意流程：从提出需求到回答或文件操作</title>
+  <desc id="desc">示意流程：你提出需求，由自己配置的模型回答，或按需请求工具。UNbot 工具只在任务需要时读取相关笔记或执行文件操作。结果可能是回答，也可能是文件改动；具体复核方式取决于操作与审批模式。</desc>
   <defs>
     <marker id="arrow-blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
       <path d="M0 0 L10 5 L0 10 Z" fill="#3478d4"/>
@@ -41,7 +41,7 @@
 
     <path d="M96 472h36l12 12v52H96z" fill="#f7f8fa" stroke="#64748b" stroke-width="2.5" stroke-linejoin="round"/>
     <path d="M132 472v13h12M105 500h27M105 510h27M105 520h18" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="166" y="517" fill="#202833" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif" font-size="48" font-weight="650">UNagent 工具</text>
+    <text x="166" y="517" fill="#202833" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif" font-size="48" font-weight="650">UNbot 工具</text>
 
     <path d="M674 472h36l12 12v52h-48z" fill="#f7f8fa" stroke="#64748b" stroke-width="2.5" stroke-linejoin="round"/>
     <path d="M710 472v13h12M683 500h27M683 510h27M683 520h18" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
