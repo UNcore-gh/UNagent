@@ -49,7 +49,7 @@ In Obsidian, go to **Settings → Community plugins**, enable **UNbot**, then op
 
 ### 2. Connect a model
 
-Open **Settings → UNbot → Models → + Add provider**. Choose OpenAI-compatible, Anthropic, or OpenAI Responses; enter the provider's API key; then add a model name. The default API address is filled in for the selected protocol and can be changed.
+Open **Settings → UNbot → Models → + Add provider**. Choose OpenAI-compatible, Anthropic, or OpenAI Responses; enter the provider's API key; then add a model name. The default API address is filled in for the selected protocol and can be changed. You can optionally choose an **Auxiliary model** for helper tasks such as settings AI suggestions, automatic chat titles, and background memory work; leaving it unset follows the chat model. Smart approval keeps its own separate model setting.
 
 ### 3. Start with one request
 
@@ -73,12 +73,12 @@ The default workspace moves from UNagent to UNbot, preserving custom names and p
 
 Recent activity context is off by default. When enabled, local chats send the model up to 8 activities from the last 30 minutes, including note and command names, reading positions, vault searches, UNreader highlight and comment excerpts, and visible or clicked UNmemos card excerpts. Turning it off clears this temporary list without disabling existing vault activity queries.
 
-- **Your model provider receives the conversation context it needs.** This can include note excerpts and tool results. UNbot does not provide a proxy, account, telemetry, or analytics service.
+- **Your configured model providers receive the context each task needs.** This can include note excerpts and tool results. If a separate auxiliary model is set, helper tasks go to its provider. UNbot does not provide a proxy, account, telemetry, or analytics service.
 - **Collaboration shares the task and necessary context with its recipient.** This can include selected notes and results sent to that recipient’s configured model provider. Ordinary existing and new chats are discoverable and readable by connected participants without a per-chat switch. Referencing or reading a chat does not start a task; delegation requires an explicit execution request. External connections use authenticated local HTTP; do not pair untrusted agents. Approvals remain with the user in the receiving application, and interrupted work is not replayed automatically.
 - **API keys use Obsidian Keychain by default.** Keychain values stay on the current device and do not travel with vault sync or backups. An explicit per-credential “synced plaintext fallback” remains available for users who accept that risk; in that mode the credential is written to the vault's `data.json`.
-- **Network use is optional by feature.** Model requests go to your configured provider. Semantic search uses a remote embedding API if enabled. MCP calls go to servers you add. `fetch_url` sends the requested URL to that website, and the page text can then enter the model context.
+- **Network use is optional by feature.** Model requests go to your configured model providers. Semantic search uses a remote embedding API if enabled. MCP calls go to servers you add. `fetch_url` sends the requested URL to that website, and the page text can then enter the model context.
 - **WeChat is optional.** When connected, messages and replies pass through Tencent's WeChat service and conversation context goes to your configured model provider. The connection credential, message-processing queue and reply context are stored in plaintext in this device's Obsidian local storage, outside the vault; chat and task history are saved by UNbot in the configured vault data folder. Disconnecting removes the connection credential but does not delete conversation or task history. Do not share device storage with untrusted users.
-- **Conversation memory is local by default.** After the chat runtime first starts, saved chats are organized in the background while Obsidian remains open, even if the chat panel is later closed. Original serializable messages, including full tool output held in memory before normal chat-history trimming, are stored separately under `<aiFolder>/memory-v1`; credentials and inline base64 attachments are omitted. Local summaries and search do not use the network. If “Use the model to refine summaries” is enabled, up to 10,000 characters from that saved chat are sent to your configured model provider in one request (output capped at 240 tokens); provider charges may apply. The model receives no tools. Turning off automatic organization pauses queued work; deleting a conversation removes its archive, summaries, index entry, and queue item. Previously trimmed legacy chats are best-effort and cannot regain text that was already lost.
+- **Conversation memory is local by default.** After the chat runtime first starts, saved chats are organized in the background while Obsidian remains open, even if the chat panel is later closed. Original serializable messages, including full tool output held in memory before normal chat-history trimming, are stored separately under `<aiFolder>/memory-v1`; credentials and inline base64 attachments are omitted. Local summaries and search do not use the network. If “Use the model to refine summaries” is enabled, up to 10,000 characters from that saved chat are sent in one request to the configured provider handling that task (the auxiliary model, or the chat model when unset; output capped at 240 tokens); provider charges may apply. The model receives no tools. Turning off automatic organization pauses queued work; deleting a conversation removes its archive, summaries, index entry, and queue item. Previously trimmed legacy chats are best-effort and cannot regain text that was already lost.
 - **`fetch_url` blocks loopback, private-network and common local addresses.** It checks the final URL after redirects, refuses binary files and non-HTTP(S) schemes, and marks page content as untrusted reference data.
 - **Local plugins are instructions, not programs.** Their text is added to the model context, so use plugins only from sources you trust.
 - **MCP servers are remote and outside the vault's undo system.** Their annotations are supplied by the server and are not proof that a tool is safe. Connect only servers you trust.
@@ -126,7 +126,7 @@ Obsidian delivers plugin updates through its official Community plugin channel. 
 ## 能做什么
 
 - **围绕笔记提问。** 搜索、阅读 Markdown 笔记，再和模型讨论结果。可选语义检索会使用远程向量服务，并把向量缓存保存在 vault 中。
-- **改动有确认。** 默认和自动审批模式下，新建与编辑动作执行后会显示卡片供你接受或拒绝；编辑卡片带差异对比。移动和删除会先询问；切到免询模式后，受管理的编辑与删除不再额外弹窗。支持的编辑和删除可以通过保存的快照撤销。
+- **审批只有三档。** 询问：每次改动或外部操作前都先确认；智能（默认）：由模型判断，只有很危险的操作才询问；完整授权：不再弹授权提醒。文件卡片只展示差异和结果，不再二次要求接受或拒绝；支持的编辑和删除仍可通过保存的快照撤销。
 - **在当前页面快速提问。** 可以打开对话面板，也可以在笔记、Canvas、Excalidraw、PDF 或 UNreader 的书籍/文章页面上打开正文快速输入框。它和对话面板共用同一段会话。
 - **使用 Bot、本地插件与浮窗速查。** 从聊天页顶部切换 Bot，并集中管理人设、记忆、权限、模型、插件和自动化。本地插件替代原 skills 文件夹，旧文件和快捷按钮自动保留。选中文字或点快捷按钮可打开临时多轮速查浮窗，完成后把原文和问答作为引用追加到主界面快速输入框，不覆盖已有草稿。
 - **在笔记正文里批注。** 选中一段文字即可添加批注，正文保留高亮和右侧圆点；批注显示序号，已发送消息中的批注保持只读。
@@ -160,7 +160,7 @@ UNbot 使用你自己的模型账户；如服务商收费，费用由服务商�
 
 ### 2. 连接模型
 
-打开 **设置 → UNbot → 模型 → + 添加厂商**。选择 OpenAI 兼容、Anthropic 或 OpenAI Responses 协议，填写服务商 API Key，再添加模型名称。选择协议后会预填 API 地址，你也可以修改。
+打开 **设置 → UNbot → 模型 → + 添加厂商**。选择 OpenAI 兼容、Anthropic 或 OpenAI Responses 协议，填写服务商 API Key，再添加模型名称。选择协议后会预填 API 地址，你也可以修改。你也可以选一个**辅助模型**，用于设置页的 AI 建议、自动起标题、后台整理记忆和智能审批判断等辅助任务；不选时跟随聊天模型。
 
 ### 3. 试着提出一个请求
 
@@ -184,12 +184,12 @@ UNbot 使用你自己的模型账户；如服务商收费，费用由服务商�
 
 操作感知默认关闭。开启后，本机聊天会向模型发送近 30 分钟内最多 8 条活动，包括笔记名、命令名、阅读位置、全库搜索词、UNreader 划线和批注片段，以及 UNmemos 可见或点击的卡片片段。关闭会清空这份临时记录，不影响已有的库活动查询。
 
-- **模型服务商会收到对话所需的上下文。** 其中可能包括笔记摘录和工具结果。UNbot 不提供代理、账号、遥测或统计服务。
+- **你配置的模型服务商会收到各自任务所需的上下文。** 其中可能包括笔记摘录和工具结果；若另外设置了辅助模型，AI 建议、自动起标题、后台整理记忆和智能审批判断等辅助任务会发给它。UNbot 不提供代理、账号、遥测或统计服务。
 - **协作会把任务及必要资料交给接收方。** 其中可能包含选定的笔记和结果，并进入接收方所配置模型的上下文。所有普通新旧对话均可被已连接的参与方发现和读取，无需逐个开启；引用或读取本身不派任务，明确要求执行时才派发。外部接入使用经过认证的本机 HTTP，不要配对不可信 Agent。操作确认仍由接收软件中的用户处理，中断任务不会自动重做。
 - **API Key 默认保存在 Obsidian Keychain 中。** Keychain 按设备保存，不随笔记库同步或备份。需要跨设备自动同步的用户可以逐项显式选择“同步明文后备”；该模式会把凭据写入 vault 的 `data.json`，风险也由用户明确承担。
 - **联网按功能发生。** 模型请求发往你配置的服务商；启用语义检索时会调用远程向量服务；MCP 请求发往你添加的服务器；`fetch_url` 会把网址发给对应网站，网页正文之后也可能进入模型上下文。
 - **微信连接为可选功能。** 开启后，消息与回复经过腾讯微信服务，对话上下文也会发往你配置的模型服务商。微信连接凭据、消息处理队列和回复上下文以明文存储在本设备的 Obsidian 本地存储中，不随笔记库同步；对话和任务记录保存在所设置的库内数据目录。断开连接会删除连接凭据，不会删除已有对话或任务记录。请勿与不可信的人共享设备存储。
-- **历史对话默认在本地整理。** 聊天运行层首次启动后，只要 Obsidian 仍开着，就会在后台整理已保存对话，之后关闭聊天面板也不影响。完整的可序列化消息（包括普通会话文件裁剪前、已在插件内存中的工具输出）单独保存在 `<aiFolder>/memory-v1`；凭据字段和内嵌 base64 附件不归档。本地摘要和检索不联网。开启“使用模型改写摘要”后，每个待整理对话最多发送 10,000 字符到你配置的模型服务商，输出最多 240 tokens，服务商可能收费；该请求不带工具。关闭自动整理会暂停队列；删除对话会同时删除原文归档、摘要、索引项和队列任务。旧对话只能整理当前还留存的内容，无法恢复以前已裁掉的文字。
+- **历史对话默认在本地整理。** 聊天运行层首次启动后，只要 Obsidian 仍开着，就会在后台整理已保存对话，之后关闭聊天面板也不影响。完整的可序列化消息（包括普通会话文件裁剪前、已在插件内存中的工具输出）单独保存在 `<aiFolder>/memory-v1`；凭据字段和内嵌 base64 附件不归档。本地摘要和检索不联网。开启“使用模型改写摘要”后，每个待整理对话最多发送 10,000 字符给负责该任务的模型服务商（优先辅助模型，未设置时用聊天模型），输出最多 240 tokens，服务商可能收费；该请求不带工具。关闭自动整理会暂停队列；删除对话会同时删除原文归档、摘要、索引项和队列任务。旧对话只能整理当前还留存的内容，无法恢复以前已裁掉的文字。
 - **`fetch_url` 会拦截本机、局域网和常见本地地址。** 它还会复查重定向后的最终地址、拒绝二进制文件和非 HTTP(S) 地址，并把网页内容标为不可信参考资料。
 - **本地插件是提示文本，不是程序。** 它的内容会交给模型，因此只使用可信来源的插件。
 - **MCP 服务在远端运行，不受 vault 撤销功能保护。** 工具安全标记由服务端提供，不能证明工具一定安全。只连接你信任的服务。
